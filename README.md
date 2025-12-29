@@ -1,7 +1,7 @@
 # Home Assistent with WaveShare 16 channel relay with Modbus TCP to RS485 RTU
 
 ### Objective of this project
-Domotica is here to stay and [Home Assistant] (https://www.home-assistant.io/) has further lowered the need for technical specialists.
+Domotica is here to stay and [Home Assistant](https://www.home-assistant.io/) has further lowered the need for technical specialists.
 There are different vendors on the IoT market delivering Wifi/Zigbee based solutions and I also have already deployed a Sonoff network.
 However, the need for wireless signals and the dependency on the Sonoff online gateway to support integration with platforms as Google Home and Home Assistent is a limitation.
 
