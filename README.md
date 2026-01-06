@@ -1,7 +1,7 @@
 # Home Assistent with WaveShare 16 channel relay with Modbus TCP to RS485 RTU
 
 ### Objective of this project
-Domotica is here to stay and [Home Assistant] (https://www.home-assistant.io/) has further lowered the need for technical specialists.
+Domotica is here to stay and [Home Assistant](https://www.home-assistant.io/) has further lowered the need for technical specialists.
 There are different vendors on the IoT market delivering Wifi/Zigbee based solutions and I also have already deployed a Sonoff network.
 However, the need for wireless signals and the dependency on the Sonoff online gateway to support integration with platforms as Google Home and Home Assistent is a limitation.
 
@@ -13,15 +13,17 @@ AS RS485 is a special 2-wire protocol (A+B and ground), you need an additional g
 
 
 ### Choice of devices
-[The 16-channnel relay] (https://www.waveshare.com/modbus-rtu-relay-16ch.htm) is able to support 16 channels of 10 Amp/240V was is very impressive.
+[The 16-channnel relay](https://www.waveshare.com/modbus-rtu-relay-16ch.htm) is able to support 16 channels of 10 Amp/240V was is very impressive.
 Therefore, this can be used for connecting directly to lights but even powerplugs could be supported.  If more power is required, relays can be added.
-[The RS485 gateway] (https://www.waveshare.com/rs485-to-wifi-eth.htm) Was selected due to the very flexible DC range for power (5V and higher), the Wifi/UTP connection and the support for MQTT.
+[The RS485 gateway](https://www.waveshare.com/rs485-to-wifi-eth.htm) Was selected due to the very flexible DC range for power (5V and higher), the Wifi/UTP connection and the support for MQTT.
 However during the implementation, I noticed that the MQTT is not supporting the control per channel and the LAN/Wifi set-up is very confusing.  It's very powerful that you can connect the gateway to UTP and use the Wifi as an access point to your network, but it is not possible to only use the UTP as you can't disable the Wifi. :(
 
 ### The challenges during the activation
-* The manuals of Waveshare are very confusing and the tools delivered via Wavecom (SSCOM and Vircom) are just not working.  None of the Waveshare tools was able to detect the Waveshare devices so I lost hours assuming that the modbus was not working. The only good tool is a commercial tool called [Modbus Poll] (https://www.modbustools.com/modbus_poll.html).  However it is limited in time, you can easily test the 16-channel relay.
+* The manuals of Waveshare are very confusing and the tools delivered via Wavecom (SSCOM and Vircom) are just not working.  None of the Waveshare tools was able to detect the Waveshare devices so I lost hours assuming that the modbus was not working. The only good tool is a commercial tool called [Modbus Poll].  However it is limited in time, you can easily test the 16-channel relay.
 * The userinterface of the Wavecom gateway is a nightmare and you don't have any diagnostictools from the interface.  
 * The modbus plugin in Home Assistant can only be integrated via direct configuration in configuration.yaml.  However, the yaml of HA are very sensitive to typo's and event indents of text.  Every change requires a full reboot of the Home Assistant server.  Additional problem is that Home Assistent made a lot of syntax changes in the config files lately so online resources are typical referring to none working configs
+
+[Modbus Poll]: https://www.modbustools.com/modbus_poll.html
 
 ### How to configure (assume modbus is correctly connected between gataway and 16-channel relay)
 * The Waveshare gateway
